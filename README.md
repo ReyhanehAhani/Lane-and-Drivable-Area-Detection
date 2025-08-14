@@ -1,13 +1,13 @@
-# Lane and Drivable Area Detection 🚗🛣️
+# Lane and Drivable Area Detection 
 
 This project implements deep learning models for **lane detection** and **drivable area segmentation**, which are critical tasks for Advanced Driver Assistance Systems (ADAS) and autonomous vehicles. The project is structured in two phases and extensively evaluates different model versions—from baseline CNNs to customized Attention U-Nets with hyperparameter tuning using **Ray Tune**.
 
-> 📍 Developed by: Reyhaneh Ahani Manghotay  
-> 🗓️ Final Project - ENSC 813 | April 2025
+> Developed by: Reyhaneh Ahani Manghotay  
+> Final Project - ENSC 813 | April 2025
 
 ---
 
-## 🔍 Table of Contents
+## Table of Contents
 
 - [Project Overview](#project-overview)
 - [Phase 1: Lane Detection](#phase-1-lane-detection)
@@ -24,7 +24,7 @@ This project implements deep learning models for **lane detection** and **drivab
 
 ---
 
-## 🚘 Project Overview
+## Project Overview
 
 This project explores the use of deep learning architectures for:
 - **Lane Detection** (thin, sparse, and often occluded features)
@@ -32,15 +32,15 @@ This project explores the use of deep learning architectures for:
 
 The goal is to build **robust and deployable models** that generalize across real-world scenarios such as:
 - Night-time driving
-- Occlusions (e.g., traffic)
+- Occlusions
 - Shadow, glare, or poor lighting
 - Unstructured roads or intersections
 
 ---
 
-## 🧠 Phase 1: Lane Detection
+## Phase 1: Lane Detection
 
-### 📌 Stages
+### Stages
 - **Baseline**: CNN-based binary segmentation with BCE loss.
 - **Mid Version**: Custom **Attention U-Net** with dilated convolutions and Focal loss.
 - **Final Version**: Refined Attention U-Net with:
@@ -48,38 +48,38 @@ The goal is to build **robust and deployable models** that generalize across rea
   - Dice + Focal loss (DiceFocalLoss)
   - α tuned to 0.7 for better shape preservation
 
-### 📊 Final Metrics
+### Final Metrics
 - Dice Score: `0.7051`
 - IoU: `0.5450`
 
-### 📁 Files
+### Files
 - `phase1-baseline-threshold0.3.ipynb`
 - `phase1-mid-version.ipynb`
 - `phase1-final-version.ipynb`
 
 ---
 
-## 🛣️ Phase 2: Drivable Area Detection
+## Phase 2: Drivable Area Detection
 
-### 📌 Stages
+### Stages
 - **Baseline**: Simple CNN with BCE loss.
 - **Mid Version**: Attention U-Net with Focal loss.
 - **Final Version**: Enhanced Attention U-Net with:
   - DiceFocalLoss (α = 0.5)
   - Hyperparameter tuning using Ray Tune
 
-### 📊 Final Metrics
+### Final Metrics
 - Dice Score: `0.8489`
 - IoU: `0.7383`
 
-### 📁 Files
+### Files
 - `phase2-baseline-threshold0.3.ipynb`
 - `phase2-mid-version.ipynb`
 - `phase2-final-version.ipynb`
 
 ---
 
-## 📂 Dataset Descriptions
+## Dataset Descriptions
 
 ### 1. [CULane](https://www.kaggle.com/datasets/greatgamedota/culane) – *Phase 1*
 - 133K+ images from diverse driving scenes.
@@ -94,7 +94,7 @@ The goal is to build **robust and deployable models** that generalize across rea
 
 ---
 
-## 🏗️ Model Architectures
+## Model Architectures
 
 | Version        | Architecture                   | Features |
 |----------------|--------------------------------|----------|
@@ -104,7 +104,7 @@ The goal is to build **robust and deployable models** that generalize across rea
 
 ---
 
-## 🎯 Loss Functions
+## Loss Functions
 
 | Version        | Loss Function           | Notes |
 |----------------|-------------------------|-------|
@@ -114,7 +114,7 @@ The goal is to build **robust and deployable models** that generalize across rea
 
 ---
 
-## 📈 Training & Evaluation
+## Training & Evaluation
 
 - **Framework**: PyTorch with `segmentation_models_pytorch`
 - **Augmentations**: Albumentations (flip, brightness, contrast)
@@ -124,7 +124,7 @@ The goal is to build **robust and deployable models** that generalize across rea
 
 ---
 
-## 📊 Results
+## Results
 
 ### Lane Detection (Phase 1)
 
@@ -144,7 +144,7 @@ The goal is to build **robust and deployable models** that generalize across rea
 
 ---
 
-## ⚙️ Setup & Requirements
+## Setup & Requirements
 
 ```bash
 pip install segmentation-models-pytorch albumentations ray[tune] torch torchvision
@@ -152,7 +152,7 @@ pip install segmentation-models-pytorch albumentations ray[tune] torch torchvisi
 
 ---
 
-## ▶️ How to Run
+## How to Run
 
 1. **Clone the repo**  
    ```bash
@@ -168,17 +168,3 @@ pip install segmentation-models-pytorch albumentations ray[tune] torch torchvisi
 
 4. **Run training cell-by-cell**
 
----
-
-## 🚀 Future Work
-
-- Integrate video-based **temporal consistency** (ConvLSTM or Transformers).
-- Add **multi-modal input** (e.g., LiDAR + RGB).
-- Try encoder backbones like **EfficientNet**, **ResNet34**, or **MobileNetV3** for better trade-off between accuracy and speed.
-- Deploy with **ONNX** or **TensorRT** for embedded systems.
-
----
-
-## 📚 References
-
-See the [📄 full report](https://github.com/ReyhanehAhani/Lane-and-Drivable-Area-Detection) for full citations.
